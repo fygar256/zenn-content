@@ -73,7 +73,7 @@ $ chmod +x asterisks.py
 $ ./asterisks.py
 ```
 
-`asterisks.py` は、自分と同じディレクトリの `chars.txt` を読み込みます。そのため、`supertext.py` の `path_to_chars` を書き換えなくても動きます。
+`asterisks.py` は、自分と同じディレクトリに `chars.txt` があれば、それを読み込みます。そのため、`supertext.py` の `path_to_chars` を書き換えなくても動きます。同じディレクトリに `chars.txt` がないときは、`supertext.py` の `path_to_chars` に設定されている `chars.txt` を使います。
 
 オプションは次のとおりです。
 
@@ -720,9 +720,12 @@ def main():
                         action='store_true')
     args = parser.parse_args()
 
-    # キャラクタデータはこのスクリプトと同じディレクトリのchars.txtを使う
-    st.path_to_chars = os.path.join(
+    # キャラクタデータはこのスクリプトと同じディレクトリにchars.txtがあればそれを使い、
+    # なければsupertextの既定のchars.txtを使う
+    local_chars = os.path.join(
         os.path.dirname(os.path.abspath(__file__)), 'chars.txt')
+    if os.path.exists(local_chars):
+        st.path_to_chars = local_chars
     st.setscreen('Asterisks')
 
     try:
